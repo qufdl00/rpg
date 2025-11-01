@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 미소녀 연애 시뮬레이션 💖</title>
+<style>
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    overflow:hidden;
+    font-family:"Gowun Dodum","Comic Sans MS",cursive;
+    background-color:#ffeef4;
+  }
+
+  .page{
+    position:absolute;top:0;left:0;
+    width:100vw;height:100vh;
+    background-size:cover;background-position:center;
+    display:none;
+  }
+  .active{display:flex;}
+
+  .topBtns{position:fixed;top:20px;left:20px;z-index:10000;}
+  .uiBtn{
+    margin-right:10px;width:110px;height:40px;
+    background:linear-gradient(180deg,#ffa6c9,#ff87b5);
+    border:none;border-radius:20px;color:white;
+    font-weight:bold;font-size:14px;cursor:pointer;
+  }
+
+  #page1{flex-direction:column;align-items:center;justify-content:center;}
+  #titleBox{
+    width:700px;height:250px;
+    background:url('https://i.imgur.com/l1Hgisi.png') center/contain no-repeat;
+    margin-bottom:60px;
+  }
+  .menuBtn{
+    width:160px;height:55px;
+    background:linear-gradient(180deg,#ffa6c9,#ff87b5);
+    border:none;border-radius:25px;color:white;font-size:17px;font-weight:bold;
+    cursor:pointer;animation:bounce 1.2s infinite ease-in-out;
+  }
+  @keyframes bounce{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+  .btnBox{display:flex;gap:40px;}
+
+  .episodePage{
+    flex-direction:column;
+    align-items:center;justify-content:flex-end;
+    padding-bottom:40px;position:relative;
+  }
+  .dialogueBox{
+    width:90%;height:200px;background:rgba(255,255,255,0.95);
+    border-radius:30px;box-shadow:0 6px 12px rgba(0,0,0,0.15);
+    position:relative;padding:30px;font-size:20px;line-height:1.6;
+  }
+  .nameBox{
+    position:absolute;top:-35px;left:30px;width:180px;height:32px;
+    background:linear-gradient(180deg,#ff9ab8,#ff72a6);
+    color:white;font-weight:bold;font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:16px;
+  }
+  .charImg{
+    position:absolute;bottom:0;right:-600px;width:500px;opacity:0;
+    transition:right 1.2s ease,opacity 1.2s ease;
+  }
+  .charImg.show{right:0;opacity:1;}
+  .choiceBox{
+    position:absolute;bottom:10px;left:0;right:0;
+    display:flex;justify-content:center;gap:20px;
+    z-index:15000;
+  }
+  .choiceBtn{
+    padding:10px 20px;font-size:17px;border:none;border-radius:20px;
+    background:linear-gradient(180deg,#ffa6c9,#ff87b5);
+    color:white;font-weight:bold;cursor:pointer;
+  }
+
+  /* 🔥 씬4용 스타일 */
+  #page5 {
+    background-color: black;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  #dialogueText4 {
+    font-size: 22px;
+    text-align: center;
+    white-space: pre-line;
+    color: white;
+    margin-bottom: 80px;
+    transition: opacity 1s ease;
+  }
+  #finalText {
+    font-size: 20px;
+    text-align: center;
+    white-space: pre-line;
+    color: white;
+    position: absolute;
+    bottom: 60px;
+    width: 80%;
+    line-height: 1.6;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    z-index: 9999; /* 블러 위에 표시 */
+  }
+  #finalText.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="topBtns">
+  <button id="backBtn" class="uiBtn">뒤로가기</button>
+  <button id="mainBtn" class="uiBtn">메인으로</button>
+</div>
+
+<!-- 메인 -->
+<div id="page1" class="page active" style="background-image:url('https://i.imgur.com/AXut0m3.jpeg'); display:flex;">
+  <div id="titleBox"></div>
+  <div class="btnBox">
+    <button id="startBtn" class="menuBtn">시작하기!</button>
+    <button id="infoBtn" class="menuBtn">이게 뭐야?</button>
+  </div>
+</div>
+
+<!-- 씬1 -->
+<div id="page2" class="page episodePage" style="background-image:url('https://i.imgur.com/AXut0m3.jpeg');">
+  <div class="dialogueBox">
+    <div class="nameBox">명수옹</div>
+    <div id="dialogueText"></div>
+    <div id="choiceBox" class="choiceBox"></div>
+  </div>
+  <img id="char2" src="https://i.imgur.com/cMAy6RB.png" class="charImg" alt="char2">
+</div>
+
+<!-- 씬2 -->
+<div id="page3" class="page episodePage" style="background-image:url('https://i.imgur.com/V6x0JXo.jpeg');">
+  <div class="dialogueBox">
+    <div class="nameBox">명수옹</div>
+    <div id="dialogueText2"></div>
+    <div id="choiceBox2" class="choiceBox"></div>
+  </div>
+  <img id="char3" src="https://i.imgur.com/cMAy6RB.png" class="charImg" alt="char3">
+</div>
+
+<!-- 씬3 -->
+<div id="page4" class="page episodePage" style="background-image:url('https://i.imgur.com/sTqLbGH.jpeg');">
+  <div class="dialogueBox">
+    <div class="nameBox">명수옹</div>
+    <div id="dialogueText3"></div>
+    <div id="choiceBox3" class="choiceBox"></div>
+  </div>
+  <img id="char4" src="https://i.imgur.com/cMAy6RB.png" class="charImg" alt="char4">
+</div>
+
+<!-- 씬4 (엔딩) -->
+<div id="page5" class="page">
+  <div id="dialogueText4"></div>
+  <div id="finalText">
+의문의 전학생 명수옹2가 궁금하다면?<br>없고요.<br><br>
+메인으로 돌아가기 버튼 클릭 후<br>
+뒤로가기를 눌러 다른 아이콘을 체험해보세요!!!
+  </div>
+</div>
+
+<script>
+const pages = document.querySelectorAll('.page');
+function goToPage(i){
+  pages.forEach(p => p.style.display = "none");
+  pages[i].style.display = "flex";
+}
+function delay(ms){ return new Promise(r => setTimeout(r, ms)); }
+
+const typingSpeed = 55;
+const delayBetween = 1200;
+const choiceDelay = 900;
+
+async function showText(elem, text){
+  elem.innerHTML = "";
+  for (let ch of text){
+    elem.innerHTML += ch;
+    await delay(typingSpeed);
+  }
+}
+async function showChoices(box, choices){
+  await delay(choiceDelay);
+  box.innerHTML = "";
+  return new Promise(res => {
+    choices.forEach(c => {
+      const btn = document.createElement('button');
+      btn.className = 'choiceBtn';
+      btn.textContent = c;
+      btn.onclick = () => { box.innerHTML = ""; res(c); }
+      box.appendChild(btn);
+    });
+  });
+}
+
+document.getElementById('mainBtn').onclick = ()=>goToPage(0);
+
+const dialogueText = document.getElementById('dialogueText');
+const choiceBox = document.getElementById('choiceBox');
+const char2 = document.getElementById('char2');
+
+document.getElementById('startBtn').onclick = startEpisode;
+
+async function startEpisode(){
+  goToPage(1);
+  await delay(500);
+  char2.classList.add('show');
+
+  await showText(dialogueText, "안녕~! 나는 오늘 전학온 명수옹이라고 해!!!");
+  await showChoices(choiceBox, ["아 깜짝아","어 그래 안녕..."]);
+  await delay(delayBetween);
+
+  await showText(dialogueText, "나 여기 앞 다방에서 알바하는데 시간되면 놀러와^^");
+  await showChoices(choiceBox, ["다방이요?","오...한번 가볼까.."]);
+  await delay(delayBetween);
+
+  goToPage(2);
+  await delay(1200);
+  playScene2();
+}
+
+// 씬2
+const dialogueText2 = document.getElementById('dialogueText2');
+const choiceBox2 = document.getElementById('choiceBox2');
+const char3 = document.getElementById('char3');
+
+async function playScene2(){
+  await delay(800);
+  char3.classList.add('show');
+
+  await showText(dialogueText2, "오!! 나보다 먼저 와있었잖아~ 빠른걸?");
+  await showChoices(choiceBox2, ["이게 빠른건가?","이 대사 어디서 들어본거같은데"]);
+  await delay(delayBetween + 300);
+
+  await showText(dialogueText2, "내가 쌍화차 타올게 기다려 !!");
+  await delay(1000);
+  char3.classList.remove('show');
+  await delay(900);
+  char3.classList.add('show');
+
+  await showText(dialogueText2, "자 여기! 있잖아~ 내가 전학와서 학교에 대해 잘몰라 너가 오늘저녁에 소개해줄수있어?");
+  await showChoices(choiceBox2, ["음 그래","싫어요"]);
+  await delay(delayBetween);
+
+  await showText(dialogueText2, "우와 기뻐! 그럼 이따 봐!");
+  await delay(1000);
+
+  goToPage(3);
+  await delay(1000);
+  playScene3();
+}
+
+// 씬3
+const dialogueText3 = document.getElementById('dialogueText3');
+const choiceBox3 = document.getElementById('choiceBox3');
+const char4 = document.getElementById('char4');
+
+async function playScene3(){
+  await delay(1000);
+  char4.classList.add('show');
+
+  await showText(dialogueText3, "어두워서 많이 무섭네 (칠판으로 달려간다)");
+  await delay(800);
+  await showText(dialogueText3, "자 1+1은 뭐게?");
+  await showChoices(choiceBox3, ["저요! 제가 알아요! 2!","너 뭐함?"]);
+  await delay(1000);
+
+  await showText(dialogueText3, "ㅎㅎ재밌지? 음 여기 잠깐만있어봐 나 화장실좀!!!!");
+  await delay(800);
+  char4.classList.remove('show');
+  await delay(1200);
+
+  goToPage(4);
+  await delay(800);
+  playScene4();
+}
+
+// 🎬 씬4 (엔딩)
+const dialogueText4 = document.getElementById('dialogueText4');
+const finalText = document.getElementById('finalText');
+
+async function playScene4(){
+  goToPage(4);
+  const p5 = document.getElementById('page5');
+  p5.style.display = "flex";
+  dialogueText4.innerHTML = "";
+  finalText.classList.remove("show");
+
+  await showText(dialogueText4, "명수옹: ....하 사실은 나 학교를 다녀본적이 없어");
+  await delay(1800);
+
+  dialogueText4.innerHTML = "";
+  await showText(dialogueText4, "그래서 친구를 어떻게 사귀는지 몰라....하지만");
+  await delay(1800);
+
+  dialogueText4.innerHTML = "";
+  await showText(dialogueText4, "그래도 나 노력할거야...... !");
+  await delay(1500);
+
+  dialogueText4.style.filter = "blur(6px)";
+  await delay(1000);
+  finalText.classList.add('show');
+}
+</script>
+</body>
+</html>
+
+
+
